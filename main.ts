@@ -1,18 +1,15 @@
-// The account intervenes, politely, at 2 AM.
+// A tiny elevator, a paid electric bill, and a PIN nobody asked to change.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join } from "node:path";
 
-const notice =
+const bankText =
   "You spent $140 on a tiny elevator for your dollhouse at 2 AM, so I paid your electric bill early and changed your PIN to the elevator code.";
 
-function publishNotice(text: string): string {
-  const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(targetDir, { recursive: true });
-  const targetFile = resolve(targetDir, "entry.txt");
-  writeFileSync(targetFile, text + "\n", "utf8");
-  return targetFile;
+function sendBankText(text: string): void {
+  const inbox = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(inbox, { recursive: true });
+  writeFileSync(join(inbox, "entry.txt"), `${text}\n`, "utf8");
 }
 
-const writtenTo = publishNotice(notice);
-console.log(notice);
-console.error(`entry written to ${writtenTo}`);
+sendBankText(bankText);
+console.log(bankText);
